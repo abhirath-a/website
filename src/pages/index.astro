@@ -32,6 +32,7 @@ const projects = [
     width: 1440,
     height: 930,
     github: "https://github.com/abhirath-a/dolos",
+    links: [{ label: "Live demo", href: "https://dolos-web.vercel.app/" }],
   },
   {
     name: "GlyphNet",
@@ -49,6 +50,10 @@ const projects = [
     approach:
       "A PyTorch CNN trained on MNIST handles classification. OpenCV converts webcam frames into isolated, normalized 28×28 digit images using thresholding, morphology, and contour detection. A streamlit interface displays predictions in real time.",
     github: "https://github.com/abhirath-a/glyphnet",
+    links: [
+      { label: "Streamlit demo", href: "https://glyphnet.streamlit.app/" },
+      { label: "Write-up", href: "/blog/building-a-digit-classifer/" },
+    ],
   },
   {
     name: "Oculog",
@@ -64,35 +69,37 @@ const projects = [
     width: 888,
     height: 632,
     github: "https://github.com/abhirath-a/oculog",
+    links: [
+      {
+        label: "Demo video",
+        href: "https://github.com/abhirath-a/oculog/raw/refs/heads/main/.github/assets/oculog-demo.mp4",
+      },
+    ],
     approach:
       "Built with Expo and React Native, with FastAPI and SQLite handling backend data. The app tracks lens usage and replacement schedules independently for each eye, manages spare inventory, and includes an educational hub with interactive lessons, reference materials, and a RAG based chatbot that can answer questions based off of CDC and FDA guidelines.",
   },
   {
-    name: "Keyframe",
-    category: "DESKTOP SOFTWARE / SYSTEMS",
-    date: "APR 2026",
-    datetime: "2026-04",
-    desc: "PDFs are great for sharing presentations, but presenting them shouldn't feel like opening a document viewer. Keyframe is a minimal, keyboard-first presentation app built around the slides themselves.",
-    tech: "Rust / EGUI / MuPDF",
-    type: "systems" as const,
-    metric: "PDF",
-    label: "native presentation workflow",
-    img: "/keyframe.jpg",
-    width: 1345,
-    height: 844,
-    github: "https://github.com/abhirath-a/keyframe",
-    // note: "The goal is to make presenting a PDF feel as natural as using dedicated slideshow software, without the clutter of a full document editor.",
-    approach:
-      "A Tauri desktop application pairs a lightweight TypeScript interface with native Rust integration. PDF.js renders pages onto a canvas, while a separate presentation state manages keyboard navigation, rendering, and slideshow controls.",
+    name: "Homelab",
+    category: "INFRASTRUCTURE / DEVOPS",
+    date: "AUG 2026",
+    datetime: "2026-08",
+    desc: "I turned an old laptop into a NixOS server built from pinned, dendritic modules. I run WireGuard through my router, keep its endpoint current with a systemd timer and Cloudflare DDNS, and manage local DNS and HTTPS through a resolver and Caddy. I use interface-specific firewall rules, key-only SSH, and sops-nix to keep credentials encrypted in Git.",
+    img: "/homelab.svg",
+    imageAlt: "Homelab architecture. Remote peers resolve the VPN endpoint in Cloudflare DNS and connect to WireGuard through the router. On the NixOS host, Caddy proxies HTTPS to loopback apps, a resolver answers local DNS, and a systemd job refreshes the public endpoint. The Git flake composes the host and sops-nix supplies credentials at runtime.",
+    width: 1200,
+    height: 624,
+    diagram: true,
+    github: "https://github.com/abhirath-a/homelab",
+    links: [],
   },
 ];
 ---
 
-<Layout>
+<Layout description="abhi agasanakoppa — student &amp; developer working on machine learning, systems programming, and embedded software.">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-content">
       <div>
-        <p class="eyebrow">SOFTWARE ENGINEER</p>
+        <p class="eyebrow">STUDENT &amp; DEVELOPER</p>
         <h1 id="hero-title">Abhi Agasanakoppa</h1>
         <p>I'm interested in machine learning, software engineering, and computer systems.</p>
         <p class="intro-note">
@@ -126,11 +133,11 @@ const projects = [
     </div>
     {projects.map((p, index) => (
       <article class="project">
-        {(index + 1) % 2 == 0 && (
+        {!p.diagram && (index + 1) % 2 == 0 && (
           <div class="project-figure">
             <img
               src={p.img}
-              alt={p.name}
+              alt={p.imageAlt ?? p.name}
               width={p.width}
               height={p.height}
               loading="lazy"
@@ -145,24 +152,36 @@ const projects = [
           </div>
           <h3>{p.name}</h3>
           <p>{p.desc}</p>
-          <p class="tech-list">{p.tech}</p>
-          <br>
-            <a
-              class="club-website"
-              href={p.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${p.name} github repo (opens in a new tab)`}
-            >
-              Github Repo <span aria-hidden="true">↗</span>
-            </a>
+          {p.tech && <p class="tech-list">{p.tech}</p>}
+          <div class="project-links">
+            {[{ label: "GitHub repo", href: p.github }, ...p.links].map(({ label, href }) => {
+              const external = href.startsWith("https://");
+              return (
+                <a
+                  class="club-website"
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  aria-label={`${p.name}: ${label}${external ? " (opens in a new tab)" : ""}`}
+                >
+                  {label} {external && <span aria-hidden="true">↗</span>}
+                </a>
+              );
+            })}
+          </div>
         </div>
 
-        {(index + 1) % 2 != 0 && (
+        {p.diagram && (
+          <figure class="project-figure homelab-diagram">
+            <img src={p.img} alt={p.imageAlt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+            <figcaption><a href={p.img}>Open full-size diagram</a></figcaption>
+          </figure>
+        )}
+        {!p.diagram && (index + 1) % 2 != 0 && (
           <div class="project-figure">
             <img
               src={p.img}
-              alt={p.name}
+              alt={p.imageAlt ?? p.name}
               width={p.width}
               height={p.height}
               loading="lazy"
@@ -285,3 +304,25 @@ const projects = [
     </div>
   </section>
 </Layout>
+
+<style>
+  .homelab-diagram {
+    margin: 0;
+  }
+
+  .homelab-diagram a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-top: 1rem;
+  }
+</style>

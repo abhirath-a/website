@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 76 1200 624" width="1200" height="624" role="img" aria-labelledby="title desc">
+  <title id="title">Homelab architecture</title>
+  <desc id="desc">Traffic paths, dynamic DNS updates, and declarative host configuration for a NixOS homelab.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#d7cdbb"/>
+    </pattern>
+    <marker id="tip" markerWidth="9" markerHeight="10" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="m1 1 6 4-6 4" fill="none" stroke="#294765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="note-tip" markerWidth="9" markerHeight="10" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="m1 1 6 4-6 4" fill="none" stroke="#665380" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#242e3a}
+      .name{font-family:"Chalkboard SE","Comic Sans MS",system-ui,sans-serif;font-size:23px;font-weight:700}
+      .note{font-size:16px}.small{font-size:15px}.zone{font-size:19px;font-weight:700}
+      .edge,.flow,.config{fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .edge{stroke:#424c56;stroke-width:2}
+      .echo{stroke-width:1;opacity:.38}
+      .flow{stroke:#294765;stroke-width:2.5;marker-end:url(#tip)}
+      .config{stroke:#665380;stroke-width:2.2;stroke-dasharray:7 6;marker-end:url(#note-tip)}
+      .tag{font-size:15px;font-weight:650;paint-order:stroke;stroke:#faf6ed;stroke-width:7px;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect y="76" width="1200" height="624" rx="14" fill="#faf6ed"/>
+  <rect y="76" width="1200" height="624" rx="14" fill="url(#dots)"/>
+
+  <!-- The host boundary includes only NixOS-managed components. -->
+  <path d="M653 101q254-3 495 1 18 0 18 17l-2 504q1 23-19 22l-474 2q-20 0-21-18l-2-507q0-19 5-21Z" fill="#edf4e9" stroke="#5c725b" stroke-width="2.3" stroke-dasharray="10 6"/>
+  <text class="zone" x="672" y="129">NixOS host</text>
+  <text class="note" x="1041" y="129">old laptop</text>
+
+  <!-- Traffic and control paths; routed behind the nodes. -->
+  <path class="flow" d="M232 160q67-3 134 0"/>
+  <text class="tag" x="259" y="148">DNS lookup</text>
+  <path class="flow" d="M137 203v109q0 10 13 10l215 1"/>
+  <text class="tag" x="151" y="309">WireGuard tunnel</text>
+  <path class="flow" d="M550 321q73 0 139-1"/>
+  <text class="tag" x="561" y="307">UDP forward</text>
+  <path class="config" d="M689 185q-70-1-139 0"/>
+  <text class="tag" x="553" y="173">update record</text>
+  <path class="flow" d="M230 426h187q11 0 12-11l1-16q0-11 12-11h247"/>
+  <text class="tag" x="293" y="413">HTTPS</text>
+  <path class="flow" d="M230 461q229 6 459 17"/>
+  <text class="tag" x="491" y="460">DNS queries</text>
+  <path class="flow" d="M872 388q37-2 79-1"/>
+  <path class="flow" d="M872 298q40-2 79 0"/>
+  <path class="config" d="M550 579q48-3 97-2"/>
+  <text class="tag" x="568" y="566">activate</text>
+  <path class="config" d="M873 576q20-1 44 0"/>
+  <text class="small" x="930" y="559">Credentials for</text>
+  <text class="small" x="930" y="581">WireGuard, Caddy,</text>
+  <text class="small" x="930" y="603">and DDNS</text>
+
+  <!-- Paper cutouts with a second, imperfect outline. -->
+  <g class="edge">
+    <path d="M48 127q82-5 174-1 10 0 10 11l1 55q0 12-12 11l-163 2q-14 0-13-12l-1-54q0-10 4-12Z" fill="#fce9bd"/>
+    <path class="echo" d="M46 132q8-8 32-6l142 3q15 0 11 21l1 42q0 11-17 11L59 202q-12 1-12-12Z"/>
+    <path d="M381 117q71-3 157 0 12 0 12 13v71q0 12-15 11l-150 1q-15 0-15-14l1-70q0-10 10-12Z" fill="#eadff6"/>
+    <path class="echo" d="M373 130q3-13 21-11l139 1q16 0 15 16l-1 64q0 11-16 10l-143-1q-14 1-15-12Z"/>
+    <path d="M381 285q76-3 155 0 13 0 14 12l-1 50q0 12-13 11l-151 2q-15-1-14-14l-1-46q0-12 11-15Z" fill="#dbe9fb"/>
+    <path class="echo" d="M373 301q0-13 19-14l141 1q14 0 14 13v45q0 11-13 10l-147 1q-13 0-14-13Z"/>
+    <path d="M54 397q79-3 164 0 14 0 14 13l-2 61q1 11-13 12l-160 1q-13-1-13-14v-58q0-13 10-15Z" fill="#fce9bd"/>
+    <path class="echo" d="M47 414q0-15 17-15l150 1q16 0 15 16l-1 54q0 11-14 11l-155 1q-11 0-12-13Z"/>
+    <path d="M57 523q243-3 479 0 14 0 14 15l-1 93q0 13-15 13l-474 1q-16 0-16-14l1-94q0-12 12-14Z" fill="#eadff6"/>
+    <path class="echo" d="M48 538q-1-12 22-12l463 1q14 0 13 14v89q0 12-15 11l-466 1q-17 0-17-14Z"/>
+    <path d="M702 151q207-4 409 0 12 0 13 12v48q0 12-14 12l-405 1q-15 0-15-13v-46q0-12 12-14Z" fill="#eadff6"/>
+    <path d="M703 281q78-3 158 0 11 0 11 13l-1 37q0 14-12 13l-155 2q-14 0-14-13l1-38q0-13 12-14Z" fill="#dbe9fb"/>
+    <path d="M702 358q78-3 157 0 14 0 13 12v49q0 11-13 11l-154 1q-15 0-15-12l1-48q0-12 11-13Z" fill="#dbe9fb"/>
+    <path d="M704 448q79-3 155 0 13 0 13 13v47q0 12-12 12l-155 1q-15 0-15-12l2-48q0-11 12-13Z" fill="#dbe9fb"/>
+    <path d="M703 546q81-3 157 0 12 0 12 13v42q0 12-13 12l-154 1q-15 0-15-12l1-42q0-12 12-14Z" fill="#eadff6"/>
+    <path d="M963 271q75-3 149 0 11 0 12 12v37q0 11-12 11l-149 1q-12 0-12-12v-34q0-12 12-15Z" fill="#fffaf0"/>
+    <path d="M964 358q75-3 149 0 11 0 11 13v46q0 13-13 13l-145 1q-15 0-15-13v-46q0-11 13-14Z" fill="#fffaf0"/>
+  </g>
+
+  <g class="name">
+    <text x="61" y="161">Remote peers</text><text x="460" y="154" text-anchor="middle" style="font-size:20px">Cloudflare DNS</text>
+    <text x="388" y="316">Home router</text><text x="61" y="433">LAN clients</text>
+    <text x="63" y="557">Git · Dendritic flake</text><text x="708" y="182">Dynamic DNS job</text>
+    <text x="706" y="310">WireGuard</text><text x="706" y="389">Caddy</text>
+    <text x="706" y="479">DNS resolver</text><text x="706" y="576">sops-nix</text>
+    <text x="969" y="298">SSH</text><text x="969" y="388">Local apps</text>
+  </g>
+  <g class="note">
+    <text x="61" y="185">keyed VPN clients</text><text x="387" y="180">VPN A record</text><text class="small" x="387" y="200">ACME TXT challenge</text>
+    <text x="388" y="340">NAT / port forward</text><text x="61" y="458">browser + DNS</text>
+    <text x="63" y="586">Pinned inputs · flake-parts · import-tree</text>
+    <text x="63" y="614">Feature modules + host hardware config</text>
+    <text x="708" y="206">systemd timer · checks public IP every 5 min</text>
+    <text x="706" y="332">per-peer tunnel IPs</text><text x="706" y="412">TLS via DNS-01</text>
+    <text x="706" y="503">local DNS queries</text><text x="706" y="599">runtime secrets</text>
+    <text x="969" y="319">key-only admin</text><text x="969" y="412">loopback upstreams</text>
+  </g>
+  <text class="small" x="674" y="671">NixOS firewall · WireGuard interface rules</text>
+  <text class="small" x="45" y="672" fill="#665380">Solid: traffic   ·   Dashed: configuration and updates</text>
+</svg>
