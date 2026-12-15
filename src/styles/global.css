@@ -572,7 +572,7 @@ details[open] > summary span:last-child {
   text-underline-offset: 4px;
 }
 .blog-post {
-  max-width: 75ch;
+  max-width: 100ch;
   margin-inline: auto;
   padding-bottom: clamp(65px, 8vw, 116px);
 }

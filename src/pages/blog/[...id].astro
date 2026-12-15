@@ -3,6 +3,8 @@ import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import Layout from "../../components/Layout.astro";
 
+import "katex/dist/katex.min.css";
+
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
@@ -30,3 +32,14 @@ const date = post.data.date.toLocaleDateString("en-US", {
     <div class="prose"><Content /></div>
   </article>
 </Layout>
+
+<style>
+  .prose :global(.katex-display) {
+    overflow-x: auto;
+    padding-block: 0.25em;
+  }
+
+  .prose :global(.katex-display > .katex) {
+    min-inline-size: max-content;
+  }
+</style>
